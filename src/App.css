@@ -16,7 +16,10 @@
     outline-offset: 2px;
   }
 }
-
+.active {
+  font-weight: bold;
+  color: blue;
+}
 .hero {
   position: relative;
 

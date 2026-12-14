@@ -1,28 +1,60 @@
-import {StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import Movies from './Movies.jsx'
-import Movie from './pages/Movie.jsx'
-import ErrorPage from './ErrorPage.jsx'
-import Layout from './Layout.jsx'
-import Home from './Home.jsx'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import './index.css';
 
-const router = createBrowserRouter([ { 
-    path: "/",
+import Movies from './pages/Movies.jsx';
+import Movie from './pages/Movie.jsx';
+import ErrorPage from './pages/ErrorPage.jsx';
+import Layout from './pages/Layout.jsx';
+import Home from './pages/Home.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import { createBrowserRouter, RouterProvider } from 'react-router';
+import Login from './pages/Login.jsx';
+import ProtectedRoute from './routes/ProtectedRoute.jsx';
+import PublicOnlyRoute from './routes/PublicOnlyRoute.jsx';
+const router = createBrowserRouter([
+  {
+    path: '/',
     element: <Layout />,
-    children:[
-      {    index: true,
-    element: <Home />},
-    {path: "/movies",
-    element: <Movies />},
-    {path: "/movies/:id",
-    element: <Movie />},
-    {path: "*",
-    element: <ErrorPage />}]
-}])
+    children: [
+      {
+        index: true,
+        element: <Home />
+      },
+      {
+        element: <PublicOnlyRoute />,
+        children: [
+          {
+            path: 'login',
+            element: <Login />
+          }
+        ]
+      },
+      {
+        element: <ProtectedRoute />,
+        children: [
+          {
+            path: 'movies',
+            element: <Movies />
+          },
+          {
+            path: 'movies/:id',
+            element: <Movie />
+          }
+        ]
+      },
+      {
+        path: '*',
+        element: <ErrorPage />
+      }
+    ]
+  }
+]);
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router ={router} />
-  </StrictMode>,
-)
+  <AuthProvider>
+    <RouterProvider router={router} />
+  </AuthProvider>
+</StrictMode>
+);

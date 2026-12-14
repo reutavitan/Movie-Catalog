@@ -1,5 +1,5 @@
-import { movies } from "./data/movies"
-import { Link } from "react-router-dom"
+import { movies } from "../data/movies.js";
+import { Link } from "react-router";
 function Movies() {
     return (
         <div>
